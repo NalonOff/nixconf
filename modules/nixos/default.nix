@@ -12,5 +12,6 @@
     ./${vars.gpu}.nix
     ./audio.nix
     ./packages.nix
+    ./fonts.nix
   ];
 }
