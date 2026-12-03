@@ -33,5 +33,5 @@ in
 
   environment.systemPackages = [ kitty neovim git firefox spotify discord ];
 
-  system.stateVersion = "26.05"; # DO NOT TOUCH IT AFTER THE FIRST INSTALLATION
+  system.stateVersion = "26.11"; # DO NOT TOUCH IT AFTER THE FIRST INSTALLATION
 }
