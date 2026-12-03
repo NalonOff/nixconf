@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ vars, ... }:
 {
   # SSH client config (system-wide)
   programs.ssh = {
@@ -25,10 +25,12 @@
   # SSH server config (system-wide)
   services.openssh = {
     enable = true;
-    openFirewall = lib.mkDefault false;
+    openFirewall = true;
     settings = {
       PasswordAuthentication = false;
       PermitRootLogin = "no";
     };
   };
+
+  users.users.${vars.username}.openssh.authorizedKeys.keys = vars.sshKeys;
 }
