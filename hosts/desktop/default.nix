@@ -1,7 +1,7 @@
 { inputs, pkgs, lib, vars, ... }:
 let
   wraps = inputs.self.packages.${pkgs.stdenv.hostPlatform.system};
-  inherit (wraps) niri kitty neovim git firefox spotify;
+  inherit (wraps) niri kitty neovim git firefox spotify discord;
 in
 {
   imports = [
@@ -31,7 +31,7 @@ in
 
   security.pam.services.hyprlock = { };
 
-  environment.systemPackages = [ kitty neovim git firefox spotify ];
+  environment.systemPackages = [ kitty neovim git firefox spotify discord ];
 
   system.stateVersion = "26.05"; # DO NOT TOUCH IT AFTER THE FIRST INSTALLATION
 }
