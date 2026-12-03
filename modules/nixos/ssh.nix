@@ -33,4 +33,10 @@
   };
 
   users.users.${vars.username}.openssh.authorizedKeys.keys = vars.sshKeys;
+
+  # Directory for the ControlMaster sockets (see ControlPath above)
+  systemd.tmpfiles.rules = [
+    "d /home/${vars.username}/.ssh 0700 ${vars.username} users -"
+    "d /home/${vars.username}/.ssh/sockets 0700 ${vars.username} users -"
+  ];
 }
