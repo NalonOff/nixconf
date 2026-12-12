@@ -2,7 +2,7 @@
   description = "Declarative NixOS Configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     disko = {
       url = "github:nix-community/disko";
@@ -27,7 +27,16 @@
     import-tree.url = "github:denful/import-tree";
   };
 
-  outputs = inputs @ { nixpkgs, flake-parts, import-tree, wrappers, disko, impermanence, ... }:
+  outputs =
+    inputs@{
+      nixpkgs,
+      flake-parts,
+      import-tree,
+      wrappers,
+      disko,
+      impermanence,
+      ...
+    }:
     let
       system = "x86_64-linux";
       vars = import ./vars.nix;
@@ -38,7 +47,8 @@
         config.allowUnfree = true;
       };
 
-      mkHost = hostname:
+      mkHost =
+        hostname:
         nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = { inherit inputs vars; };
@@ -54,21 +64,26 @@
           ];
         };
     in
-    flake-parts.lib.mkFlake { inherit inputs; specialArgs = { inherit vars; }; } {
-      imports = [
-        wrappers.flakeModules.wrappers
-        (import-tree ./modules/wrap)
-      ];
+    flake-parts.lib.mkFlake
+      {
+        inherit inputs;
+        specialArgs = { inherit vars; };
+      }
+      {
+        imports = [
+          wrappers.flakeModules.wrappers
+          (import-tree ./modules/wrap)
+        ];
 
-      systems = [ system ];
+        systems = [ system ];
 
-      perSystem = _: {
-        _module.args.pkgs = pkgs;
-        wrappers.pkgs = pkgs;
+        perSystem = _: {
+          _module.args.pkgs = pkgs;
+          wrappers.pkgs = pkgs;
+        };
+
+        flake.nixosConfigurations = {
+          desktop = mkHost "desktop";
+        };
       };
-
-      flake.nixosConfigurations = {
-        desktop = mkHost "desktop";
-      };
-    };
 }
