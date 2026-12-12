@@ -1,7 +1,7 @@
 {
-  username = "nalon";
-  fullName = "Nalon";
-  email = "nalonof@gmail.com";
+  username = "your-username";
+  fullName = "YOUR NAME";
+  email = "your-email@example.com";
 
   gpu = "nvidia"; # "nvidia" or "amd"
 
