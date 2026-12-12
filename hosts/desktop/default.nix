@@ -1,7 +1,22 @@
-{ inputs, pkgs, lib, vars, ... }:
+{
+  inputs,
+  pkgs,
+  lib,
+  vars,
+  ...
+}:
 let
   wraps = inputs.self.packages.${pkgs.stdenv.hostPlatform.system};
-  inherit (wraps) niri kitty neovim git firefox spotify discord;
+  inherit (wraps)
+    niri
+    kitty
+    neovim
+    git
+    firefox
+    spotify
+    discord
+    steam
+    ;
 in
 {
   imports = [
@@ -31,7 +46,20 @@ in
 
   security.pam.services.hyprlock = { };
 
-  environment.systemPackages = [ kitty neovim git firefox spotify discord ];
+  # What programs.steam would enable, needed by the FHS env and the games
+  hardware.graphics.enable32Bit = true;
+  hardware.steam-hardware.enable = true;
+  services.pipewire.alsa.support32Bit = true;
+
+  environment.systemPackages = [
+    kitty
+    neovim
+    git
+    firefox
+    spotify
+    discord
+    steam
+  ];
 
   system.stateVersion = "26.11"; # DO NOT TOUCH IT AFTER THE FIRST INSTALLATION
 }
